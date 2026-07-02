@@ -1,0 +1,191 @@
+in windows terminal -> code . ---to open the vs code directly
+in the project folder
+    inside the terminal ---> uv init -----to initialize the project 
+    ---->uv venv ---to create the virtual environment
+    ----> .venv\Scripts\activate---- to activate the venv
+
+REQ.TXT
+| Package                  | Purpose                        |
+| ------------------------ | ------------------------------ |
+| `langchain`              | RAG orchestration              |
+| `chromadb`               | Vector database                |
+| `sentence-transformers`  | Create embeddings              |
+| `pypdf`                  | Read PDFs                      |
+| `python-docx`            | Read DOCX files                |
+| `unstructured`           | Parse different document types |
+| `streamlit`              | Chat UI                        |
+| `python-dotenv`          | Load API keys from `.env`      |
+| `langchain-google-genai` | Gemini integration             |
+| `langchain-ollama`       | Ollama integration             |
+| `langchain-openai`       | OpenAI integration             |
+
+
+--->uv add -r requirements.txt -- reads all the packages in the req.txt file and installs them into the current 
+
+create a notebook and data folders in the root directory
+
+--->uv add ipykernel ---- to work with jupyter notebook by creting .ipynb files in the notebook folder
+    create a documrnt.ipynb notebook in the notebook folder
+
+
+----------------------------------------------------------
+document---meta data useful to use  filters in the time of retrival
+
+        document structure:   
+            doc=Document(
+                page_content="This is the content i am going to use for the RAG.",
+                metadata={"source": "example.txt",
+                "pages": 1,
+                "author": "harshith",
+                "date_created": "2026-01-01",
+                }
+                )
+
+--------------------------------------
+EVERYTHING NEEDED
+
+RAG BOT
+│
+├── 1. DOCUMENT LOADING
+│     ├── TextLoader
+│     ├── PyPDFLoader
+│     ├── CSVLoader
+│     └── DirectoryLoader
+│
+├── 2. DOCUMENT OBJECTS
+│     └── Document
+│
+├── 3. TEXT SPLITTING
+│     ├── RecursiveCharacterTextSplitter
+│     ├── CharacterTextSplitter
+│     └── TokenTextSplitter
+│
+├── 4. EMBEDDING MODEL
+│     ├── HuggingFaceEmbeddings
+│     ├── OpenAIEmbeddings
+│     └── GoogleGenerativeAIEmbeddings
+│
+├── 5. VECTOR DATABASE
+│     ├── Chroma
+│     ├── FAISS
+│     ├── Pinecone
+│     └── Weaviate
+│
+├── 6. RETRIEVER
+│     ├── similarity_search()
+│     ├── as_retriever()
+│     └── MMR Retriever
+│
+├── 7. PROMPT TEMPLATE
+│     └── ChatPromptTemplate
+│
+├── 8. LLM
+│     ├── ChatOpenAI
+│     ├── ChatGoogleGenerativeAI
+│     └── HuggingFacePipeline
+│
+├── 9. RAG CHAIN
+│     ├── create_stuff_documents_chain()
+│     ├── create_retrieval_chain()
+│     └── LCEL Chains
+│
+└── 10. USER QUERY
+      ├── Retrieve Relevant Chunks
+      ├── Add Context to Prompt
+      └── Generate Final Answer
+
+ACTION FLOW ----------------
+TXT/PDF
+   │
+   ▼
+Loader
+   │
+   ▼
+Documents
+   │
+   ▼
+Text Splitter
+   │
+   ▼
+Chunks
+   │
+   ▼
+Embeddings
+   │
+   ▼
+Vector DB (Chroma)
+   │
+   ▼
+Retriever
+   │
+User Question
+   │
+   ▼
+Relevant Chunks
+   │
+   ▼
+Prompt Template
+   │
+   ▼
+LLM (Gemini/OpenAI)
+   │
+   ▼
+Answer
+
+COMPONENTS----------------
+├── TextLoader
+├── RecursiveCharacterTextSplitter
+├── HuggingFaceEmbeddings
+├── Chroma
+├── Retriever
+├── ChatGoogleGenerativeAI
+├── ChatPromptTemplate
+└── Retrieval Chain
+
+IMPORTS------------
+from langchain_community.document_loaders import TextLoader
+
+from langchain_text_splitters import RecursiveCharacterTextSplitter
+
+from langchain_huggingface import HuggingFaceEmbeddings
+
+from langchain_chroma import Chroma
+
+from langchain_google_genai import ChatGoogleGenerativeAI
+
+from langchain_core.prompts import ChatPromptTemplate
+
+from langchain.chains.combine_documents import create_stuff_documents_chain
+
+from langchain.chains import create_retrieval_chain
+
+from pathlib import pathlib
+
+**MENTAL MODEL**-----------------
+LOAD
+ ↓
+SPLIT
+ ↓
+EMBED
+ ↓
+STORE
+ ↓
+RETRIEVE
+ ↓
+GENERATE
+
+
+---->uv add ipywidgets  -- for progress bars
+
+
+--------------------------------------------------------------------
+PyPDFLoader.IPYNB
+
+""".extend is used to add the documents from the pdf_file to the all_docs list in a continuous manner"""
+            """ a=[1,2,3] b=[4,5,6] 
+            a.append(b) => a=[1,2,3,[4,5,6]] 
+            a.extend(b) => a=[1,2,3,4,5,6]"""
+
+-----------------------------------------
+document chaining
+from langchain_classic.chains.combine_documents import create_stuff_documents_chain
